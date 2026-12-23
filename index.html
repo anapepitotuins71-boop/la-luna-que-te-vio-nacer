@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>La luna que te vio nacer</title>
+  <meta name="description" content="Pon tu fecha de nacimiento y descubre qué pasó ese día y qué luna había. Gratis, sin cuenta y sin enviar tu fecha a nadie.">
+  <meta name="theme-color" content="#1b2a8c">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/taco.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/texto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="light" aria-hidden="true"><i></i></div>
+  <main>
+    <section class="room" id="top">
+      <p class="brand">La luna que te vio nacer</p>
+      <div class="side">
+        <div id="ask">
+          <h1>¿Qué pasó el día que naciste?</h1>
+          <p class="lead">Pon tu fecha y baja: te lo contamos hoja a hoja.</p>
+          <form id="form" novalidate autocomplete="on">
+            <div class="fields">
+              <label>Día<input id="d" name="bday-day" autocomplete="bday-day" inputmode="numeric" maxlength="2" placeholder="14" required></label>
+              <label>Mes<select id="m" name="bday-month" autocomplete="bday-month" required></select></label>
+              <label>Año<input id="y" name="bday-year" autocomplete="bday-year" inputmode="numeric" maxlength="4" placeholder="1995" required></label>
+            </div>
+            <label class="tick"><input type="checkbox" id="south"><span>Nací en el hemisferio sur<small>Argentina, Chile, Uruguay, Perú… allí la luna se ve al revés</small></span></label>
+            <p class="error" id="error" role="alert"></p>
+            <button class="btn main" type="submit">Ver mi día</button>
+          </form>
+          <p class="calm">Tu fecha no se envía a nadie. Tampoco se guarda.</p>
+        </div>
+        <div id="answer" hidden>
+          <h2 id="said" tabindex="-1"></h2>
+          <p class="lead" id="phase"></p>
+          <dl id="facts"></dl>
+          <div class="row">
+            <button class="btn main" id="go" type="button">Ver qué pasó ese día</button>
+            <button class="btn" id="save" type="button">Guardar mi hoja</button>
+          </div>
+          <div class="row small">
+            <button class="link" id="add" type="button">Sumar la luna de alguien</button>
+            <button class="link" id="again" type="button">Poner otra fecha</button>
+          </div>
+          <p class="note" id="status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="wall">
+        <div class="taco" id="taco">
+          <div class="nail" aria-hidden="true"></div>
+          <div class="pile" aria-hidden="true"></div>
+          <article class="leaf front" id="front">
+            <div class="bind" aria-hidden="true"></div>
+            <canvas id="moon" width="760" height="760" role="img"></canvas>
+            <p class="month"><span id="fmonth"></span><span id="fyear"></span></p>
+            <p class="num" id="fnum"></p>
+            <p class="week" id="fweek"></p>
+            <p class="foot"><span id="fphase"></span><span id="fcount"></span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="story" id="story" hidden></div>
+
+    <section class="pair" id="pair" hidden>
+      <div class="pair-head">
+        <h2>Dos lunas en una</h2>
+        <p class="lead">La de tu madre, tu pareja, tu mejor amiga. Pon su fecha y júntalas.</p>
+        <form id="form2" novalidate autocomplete="off">
+          <div class="fields">
+            <label>Día<input id="d2" inputmode="numeric" maxlength="2" required></label>
+            <label>Mes<select id="m2" required></select></label>
+            <label>Año<input id="y2" inputmode="numeric" maxlength="4" required></label>
+          </div>
+          <p class="error" id="error2" role="alert"></p>
+          <button class="btn main" type="submit">Juntar las lunas</button>
+        </form>
+      </div>
+      <div class="moons" id="moons">
+        <figure class="a"><canvas id="ma" width="520" height="520" role="img"></canvas><figcaption id="ca"></figcaption></figure>
+        <figure class="b"><canvas id="mb" width="520" height="520" role="img"></canvas><figcaption id="cb"></figcaption></figure>
+        <figure class="ab" id="ab"><canvas id="mab" width="760" height="760" role="img"></canvas></figure>
+      </div>
+      <div class="pair-end" id="pairend" hidden>
+        <p class="verdict" id="verdict" role="status"></p>
+        <button class="btn" id="save2" type="button">Guardar las dos lunas</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>La luna se calcula a las 12:00, hora universal. Según la hora a la que naciste puede variar un poco.</p>
+    <p>Los hechos y los nacimientos salen de <a href="https://es.wikipedia.org/wiki/Portal:Efem%C3%A9rides" rel="noreferrer">Wikipedia</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noreferrer">CC BY-SA 4.0</a>, y pueden tener errores. No mostramos guerras, atentados ni desgracias.</p>
+    <p><a href="https://github.com/anapepitotuins71-boop/la-luna-que-te-vio-nacer" rel="noreferrer">El código es abierto</a>: puedes comprobar que tu fecha no se envía.</p>
+  </footer>
+  <noscript><p class="nojs">Esta página necesita JavaScript para calcular tu luna.</p></noscript>
+</body>
+</html>
