@@ -1,4 +1,4 @@
-import { DAY } from './moon.js';
+import { DAY } from './moon.js?v=2';
 export const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 export const WEEK = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 export const FIRST_YEAR = 1900;

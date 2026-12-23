@@ -11,8 +11,8 @@
   <link rel="icon" href="favicon.svg">
   <link rel="preload" href="fonts/taco.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/texto.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <script type="module" src="js/app.js?v=2"></script>
 </head>
 <body>
   <div class="light" aria-hidden="true"><i></i></div>
@@ -22,14 +22,14 @@
       <div class="side">
         <div id="ask">
           <h1>¿Qué pasó el día que naciste?</h1>
-          <p class="lead">Pon tu fecha y baja: te lo contamos hoja a hoja.</p>
+          <p class="lead">Pon tu fecha y mira lo que pasó ese día. Solo ese día.</p>
           <form id="form" novalidate autocomplete="on">
             <div class="fields">
               <label>Día<input id="d" name="bday-day" autocomplete="bday-day" inputmode="numeric" maxlength="2" placeholder="14" required></label>
               <label>Mes<select id="m" name="bday-month" autocomplete="bday-month" required></select></label>
               <label>Año<input id="y" name="bday-year" autocomplete="bday-year" inputmode="numeric" maxlength="4" placeholder="1995" required></label>
             </div>
-            <label class="tick"><input type="checkbox" id="south"><span>Nací en el hemisferio sur<small>Argentina, Chile, Uruguay, Perú… allí la luna se ve al revés</small></span></label>
+            <label class="where">País donde naciste<select id="country" name="country" autocomplete="country"><option value="">Elige (opcional)</option></select></label>
             <p class="error" id="error" role="alert"></p>
             <button class="btn main" type="submit">Ver mi día</button>
           </form>
@@ -40,7 +40,7 @@
           <p class="lead" id="phase"></p>
           <dl id="facts"></dl>
           <div class="row">
-            <button class="btn main" id="go" type="button">Ver qué pasó ese día</button>
+            <button class="btn main" id="go" type="button">Ver todo lo que pasó</button>
             <button class="btn" id="save" type="button">Guardar mi hoja</button>
           </div>
           <div class="row small">
@@ -96,7 +96,7 @@
   </main>
   <footer>
     <p>La luna se calcula a las 12:00, hora universal. Según la hora a la que naciste puede variar un poco.</p>
-    <p>Los hechos y los nacimientos salen de <a href="https://es.wikipedia.org/wiki/Portal:Efem%C3%A9rides" rel="noreferrer">Wikipedia</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noreferrer">CC BY-SA 4.0</a>, y pueden tener errores. No mostramos guerras, atentados ni desgracias.</p>
+    <p>Los hechos y las canciones salen de <a href="https://es.wikipedia.org/wiki/Portal:Efem%C3%A9rides" rel="noreferrer">Wikipedia</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noreferrer">CC BY-SA 4.0</a> y de <a href="https://www.wikidata.org/" rel="noreferrer">Wikidata</a>. Los bebés por día, del <a href="https://data.worldbank.org/" rel="noreferrer">Banco Mundial</a>. Puede haber errores. No mostramos guerras, atentados ni desgracias.</p>
     <p><a href="https://github.com/anapepitotuins71-boop/la-luna-que-te-vio-nacer" rel="noreferrer">El código es abierto</a>: puedes comprobar que tu fecha no se envía.</p>
   </footer>
   <noscript><p class="nojs">Esta página necesita JavaScript para calcular tu luna.</p></noscript>

@@ -1,5 +1,5 @@
 // Eclipses (Meeus, «Astronomical Algorithms», cap. 54) y lluvias de estrellas principales.
-import { DAY } from './moon.js';
+import { DAY } from './moon.js?v=2';
 const R = Math.PI / 180;
 
 function eclipse(k) {

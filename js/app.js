@@ -1,10 +1,10 @@
-import { elongation, lit, phaseName, nextAngle, together } from './moon.js';
-import { MONTHS, WEEK, today, noon, parts, weekday, daysBetween, dayOfYear, yearLength, long, check, milestone } from './dates.js';
-import { tell, clearStory, ask } from './story.js';
-import { paint } from './moonart.js';
-import { leafCard, pairCard, deliver } from './card.js';
+import { elongation, lit, phaseName, together } from './moon.js?v=2';
+import { MONTHS, WEEK, today, noon, weekday, daysBetween, dayOfYear, yearLength, long, check } from './dates.js?v=2';
+import { tell, clearStory, ask, dayOf, COUNTRIES, SOUTH } from './story.js?v=2';
+import { paint } from './moonart.js?v=2';
+import { leafCard, pairCard, deliver } from './card.js?v=2';
 // Se carga entero y siempre: así ni siquiera el servidor puede deducir tu fecha por el archivo pedido.
-const factsReady = Promise.all([import('./facts.js'), import('./people.js')]).then(m => m.map(x => x.default));
+const dataReady = Promise.all(['facts', 'people', 'charts', 'babies'].map(n => import(`./${n}.js?v=2`))).then(([a, b, c, d]) => ({ facts: a.default, people: b.default, charts: c.default, babies: d.default }));
 
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
 const fmt = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), cap = s => s[0].toUpperCase() + s.slice(1);
@@ -12,6 +12,10 @@ const make = (tag, text, cls) => { const e = document.createElement(tag); if (te
 let mine = null, other = null, busy = false, run = 0;
 
 for (const id of ['m', 'm2']) { $(id).append(new Option('Elige', '')); MONTHS.forEach((n, i) => $(id).append(new Option(n, i + 1))); }
+
+for (const [k, n] of Object.entries(COUNTRIES)) $('country').append(new Option(n, k));
+$('country').append(new Option('Otro país', ''));
+const southern = () => SOUTH.includes($('country').value);
 
 function read(p, south) {
   const angle = elongation(noon(p)), l = lit(angle);
@@ -67,11 +71,15 @@ for (const s of ['', '2']) {
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); if (busy) return;
   const p = dateFrom(''); if (!p) return;
-  busy = true; mine = read(p, $('south').checked);
-  tell($('story'), mine, ...await factsReady);
+  busy = true; const go = $('form').querySelector('.main'), label = go.textContent; go.textContent = 'Buscando tu día…'; mine = { ...read(p, southern()), country: $('country').value };
+  try { mine.day = dayOf(mine, await dataReady); } catch { $('error').textContent = 'No se pudieron cargar los datos. Recarga la página.'; go.textContent = label; busy = false; return; }
+  go.textContent = label; tell($('story'), mine, mine.day);
   $('said').textContent = `Naciste un ${mine.week}`;
   $('phase').textContent = mine.phase === 'luna nueva' ? 'Había luna nueva: esa noche casi no se veía.' : `Había ${mine.phase}, iluminada al\u00a0${mine.pct}\u00a0%.`;
-  const ms = milestone(p), back = parts(nextAngle(noon(today()), mine.angle)), rows = [['Has vivido', daysBetween(p, today()) === 0 ? 'Tu primer día' : `${mine.lived} días`], [`Cumples ${fmt(ms.n)} días`, long(ms.on)], ['Tu luna vuelve', long(back)]];
+  const { songs, people, events } = mine.day, rows = [];
+  if (people[0]) rows.push(['Nació contigo', people[0][0]]);
+  if (songs[0]) rows.push([`Nº 1 en ${songs[0].place}`, songs[0].title]);
+  const news = events.k[0] || events.s[0] || events.p[0] || events.c[0]; if (news) rows.push(['Ese mismo día', news]);
   $('facts').replaceChildren(...rows.map(([a, b]) => { const d = make('div'); d.append(make('dt', a), make('dd', b)); return d; }));
   $('status').textContent = '';
   document.activeElement?.blur(); if (innerWidth <= 860) $('taco').scrollIntoView({ block: 'center' });
@@ -80,8 +88,8 @@ $('form').addEventListener('submit', async e => {
   $('said').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo({ top: 0, behavior: 'instant' });
   busy = false;
 });
-$('again').onclick = () => { clearStory($('story')); $('answer').hidden = true; $('ask').hidden = false; $('pair').hidden = true; resetPair(); document.querySelector('.room').classList.remove('told'); show(read(today(), $('south').checked)); scrollTo({ top: 0 }); $('d').focus({ preventScroll: true }); $('d').select(); };
-$('south').onchange = () => { if (!mine || !$('ask').hidden) show(read(mine && $('ask').hidden ? mine.p : today(), $('south').checked)); };
+$('again').onclick = () => { clearStory($('story')); $('answer').hidden = true; $('ask').hidden = false; $('pair').hidden = true; resetPair(); document.querySelector('.room').classList.remove('told'); show(read(today(), southern())); scrollTo({ top: 0 }); $('d').focus({ preventScroll: true }); $('d').select(); };
+$('country').onchange = () => show(read(today(), southern()));
 const saving = (btn, fn) => btn.addEventListener('click', async () => { btn.disabled = true; try { await fn(); } catch { $('status').textContent = 'No se pudo crear la imagen. Haz una captura de pantalla.'; } btn.disabled = false; });
 saving($('save'), async () => { $('status').textContent = await deliver(await leafCard(mine), 'la-luna-que-te-vio-nacer.png'); });
 
